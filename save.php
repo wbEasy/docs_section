@@ -66,6 +66,10 @@ if ($action === 'settings') {
         $admin->print_error($database->getError(), $redirect);
     }
 
+    // "Hide on the website" decides what WBCE Search may index (search_index.php):
+    // touch the section so the index follows at once.
+    $admin->touchSection((int) $section_id);
+
     $alerts = new Alerts();
     $alerts->sessionToast($MESSAGE['PAGES_SAVED'], 'success');
     header('Location: ' . $redirect);

@@ -5,6 +5,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [Unreleased]
+
+### Added
+- `search_index.php`: the text of a section is indexed by WBCE Search. A section hidden on the
+  website is not indexed (the page stays findable by its title).
+
+### Fixed
+- Saving the settings (lock editing, only I can edit, hide on the website) now touches the
+  section, so WBCE Search re-indexes it at once — hiding a section removes its text from the
+  search index.
+
 ## [1.1.0] - 2026-12-20
 
 First release in its own repository. The module existed before as 1.0.0 inside a WBCE

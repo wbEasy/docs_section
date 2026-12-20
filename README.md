@@ -82,12 +82,21 @@ See the tiptap_editor README for details.
 | `restore.php`         | Restores a version from the history                        |
 | `version_helper.php`  | Stores versions, keeps the latest ten                      |
 | `prose_helper.php`    | Loads the editor module's prose styles and scripts         |
+| `search_index.php`    | Tells WBCE Search what to index (the text, not when hidden) |
+
+## Search
+
+With WBCE Search (WBCE 1.7) the text of a section is found: `search_index.php` hands it
+over as one row of the page. A section set to **hide on the website** is not indexed
+(only the page title stays findable), because WBCE Search checks the rights of the page
+and would otherwise show its text in the hits. Saving the text or the settings touches the
+section, so the index follows without a rebuild; text written by other means needs
+"Update changed" in the WBCE Search admin tool.
 
 ## Known limits
 
 - The backend texts (settings, history, notices) are in German only; the module has no
   `languages/` folder yet.
-- The text of a section is not part of the WBCE search.
 
 ## License
 
