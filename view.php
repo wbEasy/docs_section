@@ -1,4 +1,15 @@
 <?php
+/**
+ * docs_section/view.php
+ * Frontend output of a section.
+ *
+ * @package      docs_section
+ * @author       Christian M. Stefan  (https://www.wbEasy.de)
+ * @copyright    2026 Christian M. Stefan
+ * @license      GNU GPL2 (see LICENSE)
+ * @link         https://github.com/wbEasy/docs_section
+ * @requirements WBCE 1.7.0, PHP 8.1, tiptap_editor 1.1.0
+ */
 defined('WB_URL') or die();
 
 $row = $database->fetchRow(
@@ -10,15 +21,8 @@ if (!$row || $row['hide_frontend']) {
     return;
 }
 
-$output  = str_replace('{SYSVAR:MEDIA_REL}', WB_URL . MEDIA_DIRECTORY, $row['content']);
-$ftBase  = WB_URL . '/modules/tiptap_editor/assets/';
+require_once __DIR__ . '/prose_helper.php';
 
-I::insertCssFile($ftBase . 'prose.css');
-I::insertJsFile($ftBase . 'prose.js', 'BODY BTM-');
-
-if (strpos($output, 'file-tree') !== false || strpos($output, 'page-tree') !== false) {
-    I::insertCssFile($ftBase . 'filetree.css');
-    I::insertJsFile($ftBase . 'filetree.js', 'BODY BTM-');
-}
+$output = docs_section_prose(str_replace('{SYSVAR:MEDIA_REL}', WB_URL . MEDIA_DIRECTORY, $row['content']));
 
 echo '<div class="wbce-prose">' . $output . '</div>';

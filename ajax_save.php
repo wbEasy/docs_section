@@ -2,6 +2,13 @@
 /**
  * docs_section/ajax_save.php — AJAX save endpoint.
  * Accepts the same POST as save.php?action=content but responds with JSON.
+ *
+ * @package      docs_section
+ * @author       Christian M. Stefan  (https://www.wbEasy.de)
+ * @copyright    2026 Christian M. Stefan
+ * @license      GNU GPL2 (see LICENSE)
+ * @link         https://github.com/wbEasy/docs_section
+ * @requirements WBCE 1.7.0, PHP 8.1, tiptap_editor 1.1.0
  */
 
 require '../../config.php';

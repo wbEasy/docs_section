@@ -1,4 +1,15 @@
 <?php
+/**
+ * docs_section/modify.php
+ * Backend view of a section: editor, settings and version history.
+ *
+ * @package      docs_section
+ * @author       Christian M. Stefan  (https://www.wbEasy.de)
+ * @copyright    2026 Christian M. Stefan
+ * @license      GNU GPL2 (see LICENSE)
+ * @link         https://github.com/wbEasy/docs_section
+ * @requirements WBCE 1.7.0, PHP 8.1, tiptap_editor 1.1.0
+ */
 defined('WB_URL') or die();
 
 /* ── Load section record ─────────────────────────────────────────────────── */
@@ -32,13 +43,8 @@ if ($can_edit) {
     Alerts::ensureToastAssets();
     I::insertJsFile(WB_URL . '/modules/docs_section/ajax_save.js', 'BODY BTM-');
 } elseif ($previewContent !== '') {
-    $ftBase = WB_URL . '/modules/tiptap_editor/assets/';
-    I::insertCssFile($ftBase . 'prose.css');
-    I::insertJsFile($ftBase . 'prose.js', 'BODY BTM-');
-    if (strpos($previewContent, 'file-tree') !== false || strpos($previewContent, 'page-tree') !== false) {
-        I::insertCssFile($ftBase . 'filetree.css');
-        I::insertJsFile($ftBase . 'filetree.js', 'BODY BTM-');
-    }
+    require_once __DIR__ . '/prose_helper.php';
+    $previewContent = docs_section_prose($previewContent);
 }
 
 /* ── Version history (owner/admin only) ──────────────────────────────────── */
