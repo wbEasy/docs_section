@@ -10,5 +10,8 @@ Thumbs.db
 *.orig
 /*.zip
 
-# Markdown files (notes, roadmaps, guides) stay on disk, not in the repository
+# Markdown files (notes, roadmaps, guides) stay on disk, not in the repository -
+# except this module's README and CHANGELOG, which are part of it.
 *.md
+!/README.md
+!/CHANGELOG.md
