@@ -35,6 +35,9 @@ author may change it.
 
 `precheck.php` makes the installer refuse the module when one of them is missing.
 
+tiptap_editor 1.2.0 or newer is recommended: its toggles have an "Open when the page loads" checkbox,
+which this module now respects on the published page.
+
 ## Installation
 
 1. Install the **tiptap_editor** module first

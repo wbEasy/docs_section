@@ -5,18 +5,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
-## [Unreleased]
-
-### Fixed
-- A toggle saved with the "Open when the page loads" checkbox of the editor (`<details … open>`) now
-  starts open on the published page. The page used to remove `open` from every toggle. Toggles that an
-  older editor saved open before that checkbox existed start open now as well; untick the box and save.
+## [1.2.0] - 2026-12-21
 
 ### Added
 - `search_index.php`: the text of a section is indexed by WBCE Search. A section hidden on the
   website is not indexed (the page stays findable by its title).
 
 ### Fixed
+- A toggle saved with the "Open when the page loads" checkbox of the editor (`<details … open>`) now
+  starts open on the published page. The page used to remove `open` from every toggle. Toggles that an
+  older editor saved open before that checkbox existed start open now as well; untick the box and save.
+  The checkbox itself comes with tiptap_editor 1.2.0 (1.1.0 still works, it just has no checkbox).
 - Saving the settings (lock editing, only I can edit, hide on the website) now touches the
   section, so WBCE Search re-indexes it at once — hiding a section removes its text from the
   search index.

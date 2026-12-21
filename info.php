@@ -13,7 +13,7 @@
 $module_name        = 'Documentation';
 $module_directory   = 'docs_section';
 $module_function    = 'page';
-$module_version     = '1.1.0';
+$module_version     = '1.2.0';
 $module_platform    = '1.7.0';
 $module_author      = 'Christian M. Stefan';
 $module_license     = 'GNU GPL v2';
