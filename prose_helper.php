@@ -15,8 +15,9 @@ if (count(get_included_files()) === 1) { header('HTTP/1.0 404 Not Found'); exit(
 /**
  * Get stored section HTML ready to be shown as prose: queue the stylesheet and
  * scripts of the tiptap_editor module (which honours a template's own
- * prose.css / prose_overrides.css) and close toggles that an older editor saved
- * open. The caller puts the result into an element with class "wbce-prose".
+ * prose.css / prose_overrides.css). The caller puts the result into an element
+ * with class "wbce-prose". A toggle with the "open" attribute (the editor's
+ * "Open when the page loads" checkbox) is output as it is.
  */
 function docs_section_prose(string $html): string
 {
@@ -28,10 +29,5 @@ function docs_section_prose(string $html): string
         tiptap_frontend_assets(strpos($html, 'file-tree') !== false || strpos($html, 'page-tree') !== false);
     }
 
-    if (stripos($html, 'ev-toggle') !== false) {
-        $html = preg_replace_callback('/<details\b[^>]*\bev-toggle\b[^>]*>/i', static function (array $m): string {
-            return preg_replace('/\s+open(?:\s*=\s*(?:"[^"]*"|\'[^\']*\'|[^\s>]+))?(?=[\s>\/])/i', '', $m[0]);
-        }, $html) ?? $html;
-    }
     return $html;
 }
